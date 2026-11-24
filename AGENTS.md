@@ -8,6 +8,12 @@
 - Aplica la jerarquía, la paleta, la tipografía y los recursos vigentes. Conserva el contenido, el orden, las interacciones y la identidad fuera del alcance autorizado. Protege cifras, denominadores, periodos, escalas, unidades, fuentes y notas técnicas. Usa fuentes oficiales para cambios estadísticos autorizados.
 - Mantén la consulta usable con teclado y toque, foco visible, contraste, etiquetas legibles y movimiento reducido. Ofrece una alternativa comprensible en equipos de baja capacidad gráfica.
 
+## Biblioteca técnica creativa
+
+Antes de desarrollar una portada nueva, una animación compleja, una visualización estadística o un rediseño importante, abre el índice de [CREATIVE_REFERENCES.md](CREATIVE_REFERENCES.md). Consulta solo las fichas relacionadas con la modificación y sus patrones aplicables.
+
+Identifica los mecanismos técnicos relevantes y úsalos como punto de partida para una solución original de IMPLAN. Evalúa qué aportan GSAP, Matter.js, D3.js y Three.js según la tarea y consulta Impeccable para los criterios de diseño pertinentes. Puedes elegir una técnica nativa e investigar libremente otras referencias y soluciones. Respeta las licencias y desarrolla código propio sin copiar código ni recursos propietarios.
+
 ## Impeccable local
 
 Para trabajo de diseño, composición, tipografía, movimiento, visualización o pulido, consulta [.agents/skills/impeccable/SKILL.md](.agents/skills/impeccable/SKILL.md) y únicamente las referencias pertinentes. Si ChatGPT Work no detecta la skill, abre ese archivo de forma explícita. Usa sus criterios con lectura directa de los archivos del proyecto. La copia local funciona como guía en Markdown y excluye la ejecución del instalador, motor, detector, modo live, catálogos remotos, telemetría y hooks.
