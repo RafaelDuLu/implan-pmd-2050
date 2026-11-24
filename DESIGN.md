@@ -111,3 +111,9 @@ Se sustituye únicamente el separador «Explorar» por LeonAxisJourney. La secue
 Contrato de escenas (progreso del recorrido): nacimiento desde el borde de portada 0–4 %; descenso y contacto con el avión hasta 14 %; caída e impacto en el suelo hasta 28 %; recuperación hasta 38 %; letras y compresión hasta 65 %; salto y contacto con el Arco en 73 %; rebote de salida hacia los ejes hasta 91 %. El título comienza arriba a la izquierda y se desplaza a la derecha antes de las letras. Se conserva el menú de siete ejes como destino y su navegación independiente.
 
 Un solo reloj de desplazamiento nativo mueve pelota, cámara, avión, nubes, letras y título mediante atributos SVG. El muestreo nativo de trayectorias SVG sustituye GSAP/MotionPath del origen: no se agrega dependencia. No hay rueda interceptada, autoplay ni bucle de renderizado en reposo. El recorrido se adapta a móvil y permite invertir el scroll. Movimiento reducido y pantallas de poca altura muestran un fotograma estático del Arco sin recorrido largo. Los enlaces directos al directorio y a cada eje siguen funcionando. El contenido de los indicadores y sus simulaciones permanecen intactos.
+
+## Criterios para nuevas interacciones
+
+- Mantén el contraste negro y verde de portada, la tipografía local y la identidad gráfica de los siete ejes. Dentro del visor, conserva la legibilidad de los indicadores y sus colores vigentes.
+- Respeta los enlaces a cada eje, la restauración de posición y foco al volver, y la consulta mediante teclado o toque. Conserva la alternativa con movimiento reducido de la portada y de sus transiciones.
+- Separa visualmente las observaciones y la simulación hacia 2030. Mantén los datos, las metas, el sentido del avance, las unidades y los rangos aprobados.
