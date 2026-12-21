@@ -1,56 +1,83 @@
-/* One compact reading: name, signed progress rail and status. Full data is opt-in. */
+/* One compact reading: name, signed lightsaber progress rail and status. Full data is opt-in. */
 .axis-overview{background:#121c24;padding-top:54px;padding-bottom:60px}
 .overview-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 0 24px}
-.overview-heading h2{font-size:clamp(28px,3vw,42px);line-height:1.15;letter-spacing:-.03em}
-.overview-heading p{font-size:14px;color:#c4d0d9;max-width:60ch;margin-top:12px}
-.overview-search{width:260px;flex-shrink:0}
-.overview-search input{width:100%;min-height:44px;border:0;border-bottom:1px solid #84949f;background:transparent;color:#f6f7f8;padding:10px 0;font-size:14px}
-.overview-legend{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:12px;color:#d6e0e6}
-.overview-legend span{display:flex;align-items:center;gap:9px}
-.overview-legend span::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--signal)}
-[data-state=good]{--signal:#90dbaf;--signal-tint:#162c28}
-[data-state=watch]{--signal:#f1cd70;--signal-tint:#2c2a20}
-[data-state=risk]{--signal:#ffafa7;--signal-tint:#302328}
-[data-state=unknown]{--signal:#c0cbd4;--signal-tint:#25313a}
-.overview-key{font-size:11px;color:#b7c6d0;line-height:1.65;max-width:105ch;margin-top:14px}
+.overview-heading h2{font-size:clamp(30px,3.2vw,44px);line-height:1.15;letter-spacing:-.03em}
+.overview-heading p{font-size:15.5px;color:#c9d6df;max-width:60ch;margin-top:12px}
+.overview-search{width:270px;flex-shrink:0}
+.overview-search input{width:100%;min-height:44px;border:0;border-bottom:1px solid #84949f;background:transparent;color:#f6f7f8;padding:10px 0;font-size:15px}
+.overview-legend{display:flex;flex-wrap:wrap;gap:14px 28px;font-size:18px;font-weight:600;color:#eef5f9;margin-bottom:8px}
+.overview-legend span{display:flex;align-items:center;gap:11px}
+.overview-legend span::before{content:'';width:15px;height:15px;border-radius:50%;background:var(--signal);box-shadow:0 0 10px var(--laser-glow,var(--signal));flex-shrink:0}
+[data-state=good]{--signal:#7ef0b5;--laser-mid:#22c55e;--laser-edge:#15803d;--laser-glow:#34d399;--signal-tint:#102520}
+[data-state=achieved],[data-achieved=true]{--signal:#6be3ff;--laser-mid:#38bdf8;--laser-edge:#0284c7;--laser-glow:#38bdf8;--signal-tint:#0d2332}
+[data-state=watch]{--signal:#fde068;--laser-mid:#f59e0b;--laser-edge:#b45309;--laser-glow:#fbbf24;--signal-tint:#282317}
+[data-state=risk]{--signal:#ffa099;--laser-mid:#ef4444;--laser-edge:#b91c1c;--laser-glow:#f87171;--signal-tint:#2b1a1f}
+[data-state=unknown]{--signal:#c0cbd4;--laser-mid:#94a3b8;--laser-edge:#64748b;--laser-glow:#94a3b8;--signal-tint:#25313a}
+.overview-key{font-size:13px;color:#c0cfd9;line-height:1.6;max-width:105ch;margin-top:14px}
 .overview-axis{margin-top:44px;scroll-margin-top:24px}
-.overview-axis h3{font-size:clamp(21px,2.3vw,30px);font-weight:500;letter-spacing:-.025em;line-height:1.3;padding-top:18px;border-top:3px solid var(--axis-color);margin:0 0 20px;scroll-margin-top:24px}
+.overview-axis h3{font-size:clamp(24px,2.5vw,33px);font-weight:550;letter-spacing:-.025em;line-height:1.25;padding-top:18px;border-top:3px solid var(--axis-color);margin:0 0 22px;scroll-margin-top:24px}
 .overview-axis h3:focus{outline:none}
-.overview-list{display:grid;gap:8px}
-.overview-indicator{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1fr) 120px;align-items:center;gap:28px;width:100%;text-align:left;padding:21px 24px;color:#f6f7f8;background:var(--signal-tint);border:1px solid transparent;border-radius:3px}
+.overview-list{display:grid;gap:10px}
+.overview-indicator{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr) 120px;align-items:center;gap:28px;width:100%;text-align:left;padding:24px 26px;color:#f6f7f8;background:var(--signal-tint);border:1px solid color-mix(in srgb,var(--signal) 18%,transparent);border-radius:6px}
+.overview-indicator[data-achieved=true]{border-color:color-mix(in srgb,var(--signal) 34%,transparent)}
 .overview-open:hover{background:var(--signal);color:#121c24}
 .overview-open:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.overview-row-name{font-size:17px;line-height:1.45;letter-spacing:-.01em;font-weight:450}
+.overview-row-name{font-size:21px;line-height:1.38;letter-spacing:-.015em;font-weight:500;color:#f6fafc}
 .overview-bar-area{display:block;min-width:0}
-.overview-bar-heading{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:13px}
-.overview-bar-heading strong{font-size:20px;line-height:1.2;white-space:nowrap;color:var(--signal);font-weight:550;font-variant-numeric:tabular-nums}
-.overview-status{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.4;color:var(--signal);max-width:31ch}
-.overview-status svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
-.overview-rail{display:block;position:relative;height:9px;background:#52606a;border-radius:2px;isolation:isolate}
-.overview-rail-negative{position:absolute;left:0;top:0;bottom:0;width:50%;background:#3e4852;border-radius:2px 0 0 2px}
-.overview-rail-fill{position:absolute;top:0;bottom:0;background:var(--signal);border-radius:2px}
-.overview-rail-zero{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:#f6f7f8}
-.overview-rail-marker{position:absolute;top:50%;width:11px;height:15px;background:var(--signal);border:2px solid var(--signal-tint);border-radius:3px;transform:translate(-50%,-50%)}
-.overview-overflow{position:absolute;top:50%;transform:translateY(-54%);font-size:29px;line-height:1;color:var(--signal);font-weight:600}
-.overview-overflow-right{right:-12px}.overview-overflow-left{left:-12px}
-.overview-rail[data-overflow="1"] .overview-rail-fill,.overview-rail[data-overflow="-1"] .overview-rail-fill{background:repeating-linear-gradient(120deg,var(--signal) 0 5px,var(--signal-tint) 5px 7px)}
-.overview-rail-labels{position:relative;display:flex;justify-content:space-between;color:#c7d2d9;font-size:10px;margin-top:8px;line-height:1.4}
+.overview-bar-heading{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:15px}
+.overview-bar-heading strong{font-size:26px;line-height:1.15;white-space:nowrap;color:var(--signal);font-weight:680;font-variant-numeric:tabular-nums}
+.overview-status{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;line-height:1.3;color:var(--signal);max-width:34ch}
+.overview-status svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+
+/* Lightsaber rail: deep dark channel + white-hot core + colored plasma corona + breathing aura. */
+.overview-rail{display:block;position:relative;height:12px;background:#1b2630;border:1px solid #ffffff16;border-radius:999px;isolation:isolate;box-shadow:inset 0 2px 4px #00000066}
+.overview-rail-negative{position:absolute;left:0;top:0;bottom:0;width:50%;background:#131c24;border-radius:999px 0 0 999px}
+.overview-rail-fill{position:absolute;top:-1px;bottom:-1px;border-radius:0 999px 999px 0;background:linear-gradient(180deg,var(--laser-edge) 0%,var(--laser-mid) 22%,#ffffff 43%,#ffffff 57%,var(--laser-mid) 78%,var(--laser-edge) 100%);box-shadow:0 0 6px #ffffffb8,0 0 13px var(--laser-glow),0 0 22px color-mix(in srgb,var(--laser-glow) 65%,transparent);transform-origin:left center;animation:saber-ignite 560ms cubic-bezier(.16,1,.3,1) both;z-index:2}
+.overview-rail[data-negative=true] .overview-rail-fill{border-radius:999px 0 0 999px;transform-origin:right center}
+/* Breathing outer kyber aura animated purely with opacity & transform for 60fps. */
+.overview-rail-fill::before{content:'';position:absolute;inset:-5px -4px;border-radius:inherit;background:var(--laser-glow);filter:blur(9px);opacity:.58;z-index:-1;pointer-events:none;animation:saber-breathe 2.1s ease-in-out infinite}
+/* Inner plasma surge gliding continuously along the white-hot core. */
+.overview-rail-surge{position:absolute;inset:1px 0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.overview-rail-surge::after{content:'';position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(90deg,transparent 0%,#ffffffdd 50%,transparent 100%);animation:saber-surge-right 1.9s ease-in-out infinite}
+.overview-rail[data-negative=true] .overview-rail-surge::after{left:auto;right:-45%;animation:saber-surge-left 1.9s ease-in-out infinite}
+
+/* Achieved / Meta superada: full-power kyber light-blue glow. */
+.overview-indicator[data-achieved=true] .overview-rail-fill{box-shadow:0 0 8px #ffffffe6,0 0 16px #38bdf8,0 0 28px #38bdf8a6}
+.overview-indicator[data-achieved=true] .overview-rail-fill::before{inset:-6px -5px;filter:blur(11px);animation:saber-breathe-charged 1.75s ease-in-out infinite}
+.overview-indicator[data-achieved=true] .overview-rail-surge::after{animation-duration:1.45s}
+
+/* Base emitter post & incandescent saber tip. */
+.overview-rail-zero{position:absolute;left:50%;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:linear-gradient(180deg,#8fa5b5,#ffffff,#8fa5b5);box-shadow:0 0 6px #ffffff55;transform:translateX(-50%);z-index:4}
+.overview-rail-marker{position:absolute;top:50%;width:10px;height:14px;border-radius:999px;background:radial-gradient(circle,#ffffff 34%,var(--laser-mid) 78%,transparent 100%);box-shadow:0 0 7px #ffffff,0 0 14px var(--laser-glow);transform:translate(-50%,-50%);z-index:5;pointer-events:none}
+.overview-indicator[data-achieved=true] .overview-rail-marker{width:11px;height:15px;box-shadow:0 0 10px #ffffff,0 0 18px #38bdf8}
+.overview-overflow{position:absolute;top:50%;transform:translateY(-54%);font-size:28px;line-height:1;color:#ffffff;text-shadow:0 0 8px var(--laser-glow),0 0 14px var(--laser-glow);font-weight:650;z-index:5}
+.overview-overflow-right{right:-15px}.overview-overflow-left{left:-15px}
+
+/* Enlarged crisp white reference labels (only shown on non-redundant rows). */
+.overview-rail-labels{position:relative;display:flex;justify-content:space-between;color:#f4f8fb;font-size:15.5px;font-weight:550;margin-top:12px;line-height:1.35}
 .overview-rail-labels>span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
 .overview-open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 12px;border:1px solid var(--signal);border-radius:3px;background:transparent;font-size:12px;color:var(--signal);white-space:nowrap;cursor:pointer;transition:background 160ms,color 160ms}
 .overview-open svg{width:17px;height:17px}
-.overview-axis-empty,.overview-empty{color:#c7d2d9;font-size:14px;padding:20px 0}.overview-empty button{margin-top:16px}
+.overview-axis-empty,.overview-empty{color:#c7d2d9;font-size:15px;padding:20px 0}.overview-empty button{margin-top:16px}
 .overview-back{margin-bottom:25px;color:var(--axis-light);font-size:14px;min-height:44px}
-@media(max-width:1000px){.overview-indicator{grid-template-columns:minmax(0,1fr) minmax(240px,1fr);gap:20px}.overview-open{grid-column:2;justify-self:end}.overview-row-name{font-size:16px}}
+
+@keyframes saber-ignite{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes saber-breathe{0%,100%{opacity:.42;transform:scaleY(.92)}50%{opacity:.82;transform:scaleY(1.16)}}
+@keyframes saber-breathe-charged{0%,100%{opacity:.55;transform:scaleY(.96)}50%{opacity:.95;transform:scaleY(1.24)}}
+@keyframes saber-surge-right{0%{transform:translateX(0);opacity:0}18%{opacity:.95}82%{opacity:.95}100%{transform:translateX(340%);opacity:0}}
+@keyframes saber-surge-left{0%{transform:translateX(0);opacity:0}18%{opacity:.95}82%{opacity:.95}100%{transform:translateX(-340%);opacity:0}}
+
+@media(max-width:1000px){.overview-indicator{grid-template-columns:minmax(0,1fr) minmax(240px,1fr);gap:20px}.overview-open{grid-column:2;justify-self:end}.overview-row-name{font-size:19px}}
 @media(max-width:650px){
- .axis-overview{padding-top:32px}.overview-heading{display:block}.overview-heading h2{font-size:28px}
- .overview-search{display:block;width:100%;margin-top:20px}.overview-legend{gap:10px 18px;font-size:11px}
- .overview-axis{margin-top:34px}.overview-axis h3{font-size:23px}
+ .axis-overview{padding-top:32px}.overview-heading{display:block}.overview-heading h2{font-size:30px}
+ .overview-search{display:block;width:100%;margin-top:20px}.overview-legend{gap:12px 20px;font-size:15.5px}
+ .overview-axis{margin-top:34px}.overview-axis h3{font-size:25px}
  .overview-indicator{grid-template-columns:minmax(0,1fr);gap:17px;padding:20px 18px}
  .overview-open{grid-column:1;justify-self:end}
- .overview-row-name{font-size:17px}.overview-bar-heading strong{font-size:21px}
- .overview-status{font-size:11px}.overview-rail-labels{font-size:9px}
+ .overview-row-name{font-size:19px}.overview-bar-heading strong{font-size:24px}
+ .overview-status{font-size:15px}.overview-rail-labels{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.overview-open{transition:none}}
+@media(prefers-reduced-motion:reduce){.overview-open{transition:none}.overview-rail-fill,.overview-rail-fill::before,.overview-rail-surge::after{animation:none!important}.overview-rail-surge{display:none}}
 
 /* Each axis opens a separate list; the landing ends at the seven choices. */
 .axis-list-toolbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px clamp(20px,4vw,64px);background:#121c24;border-bottom:2px solid var(--axis-color);color:var(--axis-light)}

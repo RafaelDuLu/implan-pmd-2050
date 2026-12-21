@@ -25,8 +25,8 @@ body{font-variant-numeric:lining-nums}
 .axis-card:hover,.axis-card[aria-pressed=true]{background:var(--axis-tint);color:#182934;padding:22px 24px;border-color:var(--axis-color)}
 .axis-card[aria-pressed=true]{box-shadow:inset 0 -3px var(--axis-color)}
 .axis-name{grid-column:2;grid-row:1;align-self:end}
-.axis-name strong{font-size:clamp(27px,2.6vw,40px);letter-spacing:-.035em;line-height:1.12}
-.axis-name>span{font-size:13px;max-width:30ch;line-height:1.5;color:#3f535f;margin-top:9px}
+.axis-name strong{font-size:clamp(34px,3.3vw,50px);font-weight:550;letter-spacing:-.035em;line-height:1.08}
+.axis-name>span{font-size:16px;max-width:34ch;line-height:1.45;color:#3f535f;margin-top:9px}
 .axis-number{color:#263d4a;grid-column:1;grid-row:1;position:relative;align-self:start;padding-top:12px}
 .axis-number::before{content:'';display:block;width:22px;height:5px;background:var(--axis-color);margin-bottom:12px}
 .axis-symbol{grid-column:3;grid-row:1/3;width:190px;height:126px;border-radius:2px;overflow:hidden;background:#182934}
@@ -96,7 +96,7 @@ body{font-variant-numeric:lining-nums}
 .axis-card,.axis-card:hover,.axis-card[aria-pressed=true]{background:var(--axis-color);color:var(--axis-ink);border:0;box-shadow:none;min-height:220px;grid-template-columns:28px minmax(0,1fr) 154px 26px;padding:22px 26px;gap:18px 24px}
 .axis-card[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:4px}
 .axis-name>span,.axis-count,.axis-number,.axis-card>svg{color:inherit}
-.axis-name>span{font-size:14px;max-width:29ch}
+.axis-name>span{font-size:16px;max-width:34ch}
 .axis-number::before{background:currentColor;height:1px;width:22px;opacity:.65}
 .axis-symbol{width:154px;height:174px;background:transparent;overflow:visible;border-radius:0}
 .axis-art{object-fit:contain;object-position:center;transition:transform 450ms var(--ease)}
@@ -112,7 +112,7 @@ body{font-variant-numeric:lining-nums}
 @media(max-width:600px){
  .axis-card,.axis-card:hover,.axis-card[aria-pressed=true]{grid-template-columns:18px minmax(0,1fr) 96px;gap:12px;min-height:172px;padding:18px 14px}
  .axis-symbol{width:96px;height:109px;grid-column:3;grid-row:1/3;align-self:center}
- .axis-name strong{font-size:25px}.axis-name>span{font-size:11px}.axis-count{font-size:12px}
+ .axis-name strong{font-size:30px}.axis-name>span{font-size:13.5px}.axis-count{font-size:13.5px}
  .indicator-section-heading{grid-template-columns:105px minmax(0,1fr);margin-bottom:24px;padding:0}
  .axis-heading-art{padding:9px}.axis-heading-art img{width:87px}
  .axis-heading-copy{padding:20px 16px;gap:10px}

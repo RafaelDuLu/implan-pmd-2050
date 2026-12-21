@@ -55,11 +55,14 @@ export function createLetterSequence(width: number, height: number, ground: {x: 
     }
     squash += .14 * (1 - ease(Math.abs(t - .26) / .032));
     const nerves = ease((t - closeStart) / .038) * (1 - ease((t - .875) / .023));
-    const pinch = ease((t - .889) / (closeEnd - .889));
-    const lift = clamp((t - .933) / .067);
-    const press = (1 - Math.min(.86, gap / (2 * radius))) * pinch * (1 - ease((lift - .88) / .12));
-    y = lerp(y - radius * press * .43, takeoff.y, lift * lift);
-    return { x, y, squash, stretch, nerves, press };
+    const pinch = ease((t - .885) / (closeEnd - .885));
+    const lift = clamp((t - .930) / .070);
+    // Ease out the horizontal squeeze smoothly into an upward launch stretch with zero snap at LETTERS_TAKEOFF.
+    const release = ease(lift);
+    const press = (1 - Math.min(.78, gap / (2 * radius))) * pinch * (1 - release);
+    const launchStretch = ease((lift - .15) / .85) * .28;
+    y = lerp(y - radius * press * .46, takeoff.y, lift * lift * (2 - lift));
+    return { x, y, squash, stretch: stretch + launchStretch, nerves, press, launch: release };
   }
 
   function glyphs(p: number) {

@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#151611"/><path d="M16 44V20h32M24 40l20-20M32 44h16V32" fill="none" stroke="#b6ff00" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#121c24"/>
+    <rect x="0" y="0" width="9.2" height="9" fill="#f9c217"/>
+    <rect x="9.1" y="0" width="9.2" height="9" fill="#00b8a3"/>
+    <rect x="18.2" y="0" width="9.2" height="9" fill="#a82167"/>
+    <rect x="27.4" y="0" width="9.2" height="9" fill="#ff8201"/>
+    <rect x="36.5" y="0" width="9.2" height="9" fill="#4fb348"/>
+    <rect x="45.7" y="0" width="9.2" height="9" fill="#2b3990"/>
+    <rect x="54.8" y="0" width="9.2" height="9" fill="#0194fe"/>
+    <text x="32" y="34" text-anchor="middle" fill="#f6f7f8" font-family="system-ui,-apple-system,Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="-1">20</text>
+    <text x="32" y="56" text-anchor="middle" fill="#00b8a3" font-family="system-ui,-apple-system,Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="-1">50</text>
+  </g>
+</svg>
