@@ -9,6 +9,5 @@
 .axis-journey [data-arch]{filter:drop-shadow(0 14px 15px #0003)}
 .axis-journey[data-quiet=true]{height:auto}.axis-journey[data-quiet=true] .axis-journey-stage{position:relative}
 .axis-directory{padding-top:clamp(36px,4.5vw,68px)}
-.cover-journey-seed{position:absolute;bottom:22px;left:76%;z-index:4;width:46px;height:46px;border-radius:50%;background:#e5f6f2;box-shadow:0 8px 16px #0003;pointer-events:none}
-@media(max-width:700px){.axis-journey h2{left:22px;top:26px;width:240px;font-size:24px}.cover-journey-seed{width:28px;height:28px;bottom:18px}}
-@media(prefers-reduced-motion:reduce){.cover-journey-seed{display:none}.axis-journey h2{will-change:auto}}
+@media(max-width:700px){.axis-journey h2{left:22px;top:26px;width:240px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){.axis-journey h2{will-change:auto}}
