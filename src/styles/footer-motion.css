@@ -8,7 +8,7 @@
 .footer-word-lens{fill:none;stroke:var(--lime);stroke-width:var(--word-stroke,4);opacity:0;pointer-events:none}
 .footer-scan-line{position:absolute;left:calc(var(--fill)*100%);top:-12px;bottom:-12px;width:1px;background:#fff;pointer-events:none;opacity:calc(clamp(0,calc(var(--fill)*25),1)*clamp(0,calc((1 - var(--fill))*25),1));box-shadow:0 0 9px #ffffff38}
 .footer-word[data-scanning=true] .footer-word-fill{mask-image:radial-gradient(circle var(--lens-radius) at var(--mouse-x) var(--mouse-y),transparent 98%,black 100%);-webkit-mask-image:radial-gradient(circle var(--lens-radius) at var(--mouse-x) var(--mouse-y),transparent 98%,black 100%)}
-.footer-word[data-scanning=true] .footer-word-lens{opacity:1;mask-image:radial-gradient(circle var(--lens-radius) at var(--mouse-x) var(--mouse-y),black 98%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--lens-radius) at var(--mouse-x) var(--mouse-y),black 98%,transparent 100%)}
+.footer-word[data-scanning=true] .footer-word-lens{opacity:1;clip-path:circle(var(--lens-radius) at var(--mouse-x) var(--mouse-y))}
 @media(max-width:600px){.footer-word{margin:22px 0 25px}.footer-scan-line{top:-8px;bottom:-8px}}
 @media(hover:none),(pointer:coarse){.footer-word[data-scanning=true] .footer-word-fill{mask-image:none;-webkit-mask-image:none}.footer-word-lens{display:none}}
 @media(prefers-reduced-motion:reduce){.footer-word{--fill:1}.footer-word-trace,.footer-word-lens,.footer-scan-line{display:none!important}.footer-word-fill{position:relative;height:auto;clip-path:none;mask-image:none!important;-webkit-mask-image:none!important}}

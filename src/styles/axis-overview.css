@@ -18,8 +18,8 @@
 .overview-axis h3{font-size:clamp(24px,2.5vw,33px);font-weight:550;letter-spacing:-.025em;line-height:1.25;padding-top:18px;border-top:3px solid var(--axis-color);margin:0 0 22px;scroll-margin-top:24px}
 .overview-axis h3:focus{outline:none}
 .overview-list{display:grid;gap:10px}
-.overview-indicator{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr) 120px;align-items:center;gap:28px;width:100%;text-align:left;padding:24px 26px;color:#f6f7f8;background:var(--signal-tint);border:1px solid color-mix(in srgb,var(--signal) 18%,transparent);border-radius:6px}
-.overview-indicator[data-achieved=true]{border-color:color-mix(in srgb,var(--signal) 34%,transparent)}
+.overview-indicator{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,1fr) 120px;align-items:center;gap:28px;width:100%;text-align:left;padding:24px 26px;color:#f6f7f8;background:var(--signal-tint);border:1px solid #ffffff22;border:1px solid color-mix(in srgb,var(--signal) 18%,transparent);border-radius:6px;content-visibility:auto;contain-intrinsic-size:auto 136px}
+.overview-indicator[data-achieved=true]{border-color:#6be3ff57;border-color:color-mix(in srgb,var(--signal) 34%,transparent)}
 .overview-open:hover{background:var(--signal);color:#121c24}
 .overview-open:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .overview-row-name{font-size:21px;line-height:1.38;letter-spacing:-.015em;font-weight:500;color:#f6fafc}
@@ -32,10 +32,10 @@
 /* Lightsaber rail: deep dark channel + white-hot core + colored plasma corona + breathing aura. */
 .overview-rail{display:block;position:relative;height:12px;background:#1b2630;border:1px solid #ffffff16;border-radius:999px;isolation:isolate;box-shadow:inset 0 2px 4px #00000066}
 .overview-rail-negative{position:absolute;left:0;top:0;bottom:0;width:50%;background:#131c24;border-radius:999px 0 0 999px}
-.overview-rail-fill{position:absolute;top:-1px;bottom:-1px;border-radius:0 999px 999px 0;background:linear-gradient(180deg,var(--laser-edge) 0%,var(--laser-mid) 22%,#ffffff 43%,#ffffff 57%,var(--laser-mid) 78%,var(--laser-edge) 100%);box-shadow:0 0 6px #ffffffb8,0 0 13px var(--laser-glow),0 0 22px color-mix(in srgb,var(--laser-glow) 65%,transparent);transform-origin:left center;animation:saber-ignite 560ms cubic-bezier(.16,1,.3,1) both;z-index:2}
+.overview-rail-fill{position:absolute;top:-1px;bottom:-1px;border-radius:0 999px 999px 0;background:linear-gradient(180deg,var(--laser-edge) 0%,var(--laser-mid) 22%,#ffffff 43%,#ffffff 57%,var(--laser-mid) 78%,var(--laser-edge) 100%);box-shadow:0 0 6px #ffffffb8,0 0 13px var(--laser-glow),0 0 22px var(--laser-mid);box-shadow:0 0 6px #ffffffb8,0 0 13px var(--laser-glow),0 0 22px color-mix(in srgb,var(--laser-glow) 65%,transparent);transform-origin:left center;animation:saber-ignite 560ms cubic-bezier(.16,1,.3,1) both;z-index:2}
 .overview-rail[data-negative=true] .overview-rail-fill{border-radius:999px 0 0 999px;transform-origin:right center}
-/* Breathing outer kyber aura animated purely with opacity & transform for 60fps. */
-.overview-rail-fill::before{content:'';position:absolute;inset:-5px -4px;border-radius:inherit;background:var(--laser-glow);filter:blur(9px);opacity:.58;z-index:-1;pointer-events:none;animation:saber-breathe 2.1s ease-in-out infinite}
+/* Breathing outer kyber aura using GPU-composited shadow + opacity (no live CSS blur filter). */
+.overview-rail-fill::before{content:'';position:absolute;inset:0;border-radius:inherit;background:transparent;box-shadow:0 0 14px 4px var(--laser-glow),0 0 26px 6px var(--laser-mid);opacity:.55;z-index:-1;pointer-events:none;animation:saber-breathe 2.1s ease-in-out infinite}
 /* Inner plasma surge gliding continuously along the white-hot core. */
 .overview-rail-surge{position:absolute;inset:1px 0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .overview-rail-surge::after{content:'';position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(90deg,transparent 0%,#ffffffdd 50%,transparent 100%);animation:saber-surge-right 1.9s ease-in-out infinite}
@@ -43,7 +43,7 @@
 
 /* Achieved / Meta superada: full-power kyber light-blue glow. */
 .overview-indicator[data-achieved=true] .overview-rail-fill{box-shadow:0 0 8px #ffffffe6,0 0 16px #38bdf8,0 0 28px #38bdf8a6}
-.overview-indicator[data-achieved=true] .overview-rail-fill::before{inset:-6px -5px;filter:blur(11px);animation:saber-breathe-charged 1.75s ease-in-out infinite}
+.overview-indicator[data-achieved=true] .overview-rail-fill::before{box-shadow:0 0 16px 5px #38bdf8,0 0 32px 8px #0284c7;animation:saber-breathe-charged 1.75s ease-in-out infinite}
 .overview-indicator[data-achieved=true] .overview-rail-surge::after{animation-duration:1.45s}
 
 /* Base emitter post & incandescent saber tip. */

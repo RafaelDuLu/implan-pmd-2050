@@ -27,13 +27,15 @@ export function useScrollScene(travel = 'element') {
     observer.observe(element);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
-    media.addEventListener('change', schedule);
+    if (media.addEventListener) media.addEventListener('change', schedule);
+    else if (media.addListener) media.addListener(schedule);
     paint();
     return () => {
       observer.disconnect(); cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
-      media.removeEventListener('change', schedule);
+      if (media.removeEventListener) media.removeEventListener('change', schedule);
+      else if (media.removeListener) media.removeListener(schedule);
     };
   }, [travel]);
   return ref;

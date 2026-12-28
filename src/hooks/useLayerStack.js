@@ -12,8 +12,10 @@ export function useLayerStack(token) {
     const resize=new ResizeObserver(entries=>{for(const entry of entries)measure(entry.target);});
     for(const node of nodes){measure(node);resize.observe(node);}
     const preference=()=>{root.dataset.layered=String(!media.matches);};
-    preference();media.addEventListener('change',preference);
-    return()=>{resize.disconnect();media.removeEventListener('change',preference);};
+    preference();
+    if(media.addEventListener)media.addEventListener('change',preference);
+    else if(media.addListener)media.addListener(preference);
+    return()=>{resize.disconnect();if(media.removeEventListener)media.removeEventListener('change',preference);else if(media.removeListener)media.removeListener(preference);};
   },[token]);
   return ref;
 }

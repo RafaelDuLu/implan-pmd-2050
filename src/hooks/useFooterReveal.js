@@ -37,8 +37,10 @@ export function useFooterReveal() {
     const resize=new ResizeObserver(update);resize.observe(footer);
     window.addEventListener('scroll',update,{passive:true});
     window.addEventListener('resize',update,{passive:true});
-    media.addEventListener('change',update);update();
-    return()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',update);window.removeEventListener('resize',update);media.removeEventListener('change',update);};
+    if(media.addEventListener)media.addEventListener('change',update);
+    else if(media.addListener)media.addListener(update);
+    update();
+    return()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',update);window.removeEventListener('resize',update);if(media.removeEventListener)media.removeEventListener('change',update);else if(media.removeListener)media.removeListener(update);};
   },[]);
   return ref;
 }

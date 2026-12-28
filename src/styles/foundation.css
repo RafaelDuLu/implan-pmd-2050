@@ -15,7 +15,7 @@
 .brand{display:flex;align-items:center;gap:10px;font-size:27px;font-weight:650;letter-spacing:-1.3px;line-height:1}.brand .brand-mark{width:35px;height:35px}.brand small{display:block;font:8px/1.8 'Mona Mono',monospace;letter-spacing:.06em;margin-top:6px}
 .arrow-link,.outline-link,.text-button{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;font-size:14px;line-height:1.5}.arrow-link{padding-bottom:10px;border-bottom:1px solid currentColor}.outline-link{border:1px solid currentColor;padding:14px 20px;align-self:start;min-height:48px}.outline-link:hover{background:var(--ink);color:var(--lime)}.text-button{padding:8px 0;border:0;border-bottom:1px solid currentColor}
 .solid-button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:17px 22px;font-size:14px;display:inline-flex;justify-content:space-between;gap:35px;align-items:center;min-height:50px}.solid-button:hover{background:var(--lime);color:var(--ink)}
-.load-screen{min-height:100svh;display:grid;align-content:center;gap:24px;padding:var(--gutter);background:var(--ink);color:var(--paper)}.load-screen h1{font-size:var(--display)}
+.load-screen{min-height:100vh;min-height:100svh;display:grid;align-content:center;gap:24px;padding:var(--gutter);background:var(--ink);color:var(--paper)}.load-screen h1{font-size:var(--display)}
 @keyframes line-enter{from{transform:translateY(105%)}to{transform:translateY(0)}}
 
 [data-reveal-ready=true]{transition:opacity 650ms var(--ease),transform 650ms var(--ease)}

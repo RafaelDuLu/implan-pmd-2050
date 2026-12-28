@@ -28,13 +28,15 @@ export function useWordmarkReveal(finishRatio = .5) {
     resize.observe(element);
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update, { passive: true });
-    reduced.addEventListener('change', update);
+    if (reduced.addEventListener) reduced.addEventListener('change', update);
+    else if (reduced.addListener) reduced.addListener(update);
     update();
     return () => {
       cancelAnimationFrame(frame); resize.disconnect();
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
-      reduced.removeEventListener('change', update);
+      if (reduced.removeEventListener) reduced.removeEventListener('change', update);
+      else if (reduced.removeListener) reduced.removeListener(update);
     };
   }, [finishRatio]);
   return ref;

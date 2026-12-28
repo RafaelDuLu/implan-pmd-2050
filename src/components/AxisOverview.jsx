@@ -5,7 +5,7 @@ import { axisCopy, axisTheme } from './AxisExplorer.jsx';
 import { Arrow } from './Icons.jsx';
 
 export function AxisHeading({ axis }) {
-  return <div className="indicator-section-heading"><div className="axis-heading-art"><img src={`./axes/official/eje-${axis.id}.webp`} alt="" width="1063" height="1200" decoding="async"/></div><div className="axis-heading-copy"><h2 id="indicator-section-title" tabIndex="-1">{axisCopy[axis.id].title}</h2><p>{axis.name}</p></div></div>;
+  return <div className="indicator-section-heading"><div className="axis-heading-art"><img src={`./axes/official/eje-${axis.id}.webp`} alt="" width="440" height="497" decoding="async"/></div><div className="axis-heading-copy"><h2 id="indicator-section-title" tabIndex="-1">{axisCopy[axis.id].title}</h2><p>{axis.name}</p></div></div>;
 }
 
 export default function AxisOverview({ axes, indicators, onSelectIndicator }) {

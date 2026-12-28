@@ -9,7 +9,7 @@ body{font-variant-numeric:lining-nums}
 .hero-title-fill .headline-line:last-child{color:var(--seguridad)}
 .hero-title-outline{color:transparent;-webkit-text-stroke-color:var(--seguridad)}
 .hero .headline-period{color:var(--sociedad)}
-.leon-map-canvas{filter:hue-rotate(50deg)}
+/* Map outline color (#1bff6d) and white streets are baked into the map assets to avoid per-frame CSS filters. */
 .site-header::after,.site-footer::after{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--sociedad) 0% 14.285%,var(--seguridad) 14.285% 28.57%,var(--economia) 28.57% 42.855%,var(--territorio) 42.855% 57.14%,var(--agua) 57.14% 71.425%,var(--movilidad) 71.425% 85.71%,var(--gobierno) 85.71%)}
 .editorial-band{background:#163e48;color:#f6f7f8}
 .editorial-band .band-action{border-color:#66898d}
@@ -125,5 +125,4 @@ body{font-variant-numeric:lining-nums}
 /* White scanner reveal; base colors remain unchanged outside the pointer lens. */
 @media(hover:hover) and (pointer:fine){
  .hero[data-scanning=true] .hero-title-outline .headline-line:last-child{-webkit-text-stroke-color:#fff}
- .hero[data-scanning=true] .leon-map-detail img{filter:brightness(0) invert(1)}
 }

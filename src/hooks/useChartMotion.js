@@ -43,8 +43,9 @@ export function useChartMotion(target, baseline = 233) {
       frame = requestAnimationFrame(draw);
     }
     const preference = () => { if (media.matches) finish(); };
-    media.addEventListener('change', preference);
-    return () => { cancelAnimationFrame(frame); media.removeEventListener('change', preference); };
+    if (media.addEventListener) media.addEventListener('change', preference);
+    else if (media.addListener) media.addListener(preference);
+    return () => { cancelAnimationFrame(frame); if (media.removeEventListener) media.removeEventListener('change', preference); else if (media.removeListener) media.removeListener(preference); };
   }, [key, baseline]);
   return ref;
 }

@@ -11,13 +11,23 @@ export const skyBanks=[
 export function Atmosphere({front=false}:{front?:boolean}){return <g className="flight-clouds">{skyBanks.map((b,i)=>b.front===front?<g key={i} data-cloud={i}><CloudBank/></g>:null)}</g>}
 import { ease } from './choreography';
 
-export function paintAtmosphere(svg:SVGSVGElement,w:number,h:number,p:number){
+export function paintAtmosphere(clouds:SVGGElement[],w:number,h:number,p:number){
+ const hide=p>.36;
  const unit=w<700?w/1000:Math.max(w/1250,h/1100);
- svg.querySelectorAll<SVGGElement>('[data-cloud]').forEach(el=>{const i=Number(el.dataset.cloud),b=skyBanks[i];
+ const build=1-ease(p/.15);
+ const spread=Math.max(0,p-.04);
+ const exit=Math.max(0,(p-.23)/.12);
+ for(let idx=0;idx<clouds.length;idx++){
+  const el=clouds[idx];
+  if(hide){
+   if(el.getAttribute('visibility')!=='hidden')el.setAttribute('visibility','hidden');
+   continue;
+  }
+  if(el.getAttribute('visibility')==='hidden')el.setAttribute('visibility','visible');
+  const i=Number(el.dataset.cloud),b=skyBanks[i];
   // Near banks travel faster; all leave by the architectural scene, without fading.
-  const build=1-ease(p/.15);
-  const spread=Math.max(0,p-.04);const exit=Math.max(0,(p-.23)/.12);const x=w*b.x+(b.x<0?-1:1)*w*spread*b.depth*(w<700?1.6:.55),y=h*b.y-p*h*b.depth*1.8-exit*h*2+build*h*(b.flip?-.48:.57);
-  el.setAttribute('transform',`translate(${x} ${y}) scale(${unit*b.scale} ${unit*b.scale*(b.flip?-1:1)})`);
- });
+  const x=w*b.x+(b.x<0?-1:1)*w*spread*b.depth*(w<700?1.6:.55),y=h*b.y-p*h*b.depth*1.8-exit*h*2+build*h*(b.flip?-.48:.57);
+  el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(unit*b.scale).toFixed(4)} ${(unit*b.scale*(b.flip?-1:1)).toFixed(4)})`);
+ }
 }
 

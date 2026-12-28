@@ -11,7 +11,8 @@ export function AxisSheet({ axis, children }) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const preference = () => { if (reduced.matches) setPhase('done'); };
     preference();
-    reduced.addEventListener('change', preference);
+    if (reduced.addEventListener) reduced.addEventListener('change', preference);
+    else if (reduced.addListener) reduced.addListener(preference);
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         setVisible(true);
@@ -20,7 +21,11 @@ export function AxisSheet({ axis, children }) {
       }
     }, { threshold: .55 });
     observer.observe(ref.current);
-    return () => { observer.disconnect(); reduced.removeEventListener('change', preference); };
+    return () => {
+      observer.disconnect();
+      if (reduced.removeEventListener) reduced.removeEventListener('change', preference);
+      else if (reduced.removeListener) reduced.removeListener(preference);
+    };
   }, []);
   useEffect(() => {
     if (!visible || phase === 'done') return;

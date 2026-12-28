@@ -39,40 +39,61 @@ export default function LeonAxisJourney() {
     const letters = [...svg.querySelectorAll('[data-leon-glyph]')];
     const trails = [...svg.querySelectorAll('[data-prism-trail]')];
     const bars = [...svg.querySelectorAll('[data-prism-bar]')];
+    const clouds = [...svg.querySelectorAll('[data-cloud]')];
+
+    // Gently pre-decode the Arco image so it is ready before the scroll reaches it.
+    const archPreload = new Image();
+    archPreload.decoding = 'async';
+    archPreload.src = './arrival/calzada.webp';
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0, g, w, h, sh, quiet, top, travel, titleW, trailLengths = [];
+    let lastP = -1, lettersHidden = false, prismHidden = false, birthHidden = false;
 
-    const paint = () => {
+    const paint = (force = false) => {
       raf = 0;
       const scroll = quiet ? 1 : clamp((window.scrollY - top) / travel);
       const p = quiet ? 1 : phaseAt(scroll);
+      if (!force && Math.abs(p - lastP) < 1e-5) return;
+      lastP = p;
       const camera = g.camera(p);
 
       // Gentle upward lift of the Arco world so its plinth settles cleanly on the rising #f6f7f8 horizon.
       const horizonProgress = quiet ? 1 : ease((p - (PRISM_APEX + .02)) / (.26));
       const worldLift = horizonProgress * sh * (quiet ? .015 : w < 700 ? .04 : .055);
-      world.setAttribute('transform', `translate(${-camera} ${-worldLift})`);
+      world.setAttribute('transform', `translate(${(-camera).toFixed(1)} ${(-worldLift).toFixed(1)})`);
 
-      paintAtmosphere(svg, w, sh, quiet ? .55 : p);
+      paintAtmosphere(clouds, w, sh, quiet ? .55 : p);
 
       // Aircraft flight + wing recoil on contact.
-      const flight = g.plane(Math.min(p, .32));
-      const recoil = p > .18 && p < .29 ? Math.sin((p - .18) / .11 * Math.PI * 2) * Math.exp(-(p - .18) * 30) : 0;
-      plane.setAttribute('transform', `translate(${flight.x} ${flight.y + recoil * 7}) rotate(${recoil * 1.8}) scale(${g.planeScale})`);
-      plane.style.visibility = quiet || p > .32 ? 'hidden' : 'visible';
+      const showPlane = !quiet && p <= .32;
+      if (showPlane) {
+        const flight = g.plane(p);
+        const recoil = p > .18 && p < .29 ? Math.sin((p - .18) / .11 * Math.PI * 2) * Math.exp(-(p - .18) * 30) : 0;
+        plane.setAttribute('transform', `translate(${flight.x.toFixed(1)} ${(flight.y + recoil * 7).toFixed(1)}) rotate(${(recoil * 1.8).toFixed(2)}) scale(${g.planeScale.toFixed(4)})`);
+        if (plane.style.visibility !== 'visible') plane.style.visibility = 'visible';
+      } else if (plane.style.visibility !== 'hidden') {
+        plane.style.visibility = 'hidden';
+      }
 
       // LEÓN letters fall, squeeze the ball, and fade cleanly as the ball climbs to the Arco.
-      const letterFade = 1 - ease((p - (LETTERS_TAKEOFF + .012)) / .055);
-      g.letters.glyphs(p).forEach((glyph, i) => {
-        const op = quiet ? 0 : (glyph.visible ? letterFade : 0);
-        letters[i].setAttribute('opacity', String(op));
-        letters[i].setAttribute('transform', `translate(${glyph.x} ${glyph.y}) rotate(${glyph.angle}) scale(1 ${glyph.squash})`);
-      });
+      const showLetters = !quiet && p >= .24 && p <= LETTERS_TAKEOFF + .08;
+      if (showLetters) {
+        lettersHidden = false;
+        const letterFade = 1 - ease((p - (LETTERS_TAKEOFF + .012)) / .055);
+        g.letters.glyphs(p).forEach((glyph, i) => {
+          const op = glyph.visible ? letterFade : 0;
+          letters[i].setAttribute('opacity', op.toFixed(3));
+          letters[i].setAttribute('transform', `translate(${glyph.x.toFixed(1)} ${glyph.y.toFixed(1)}) rotate(${glyph.angle.toFixed(2)}) scale(1 ${glyph.squash.toFixed(3)})`);
+        });
+      } else if (!lettersHidden) {
+        lettersHidden = true;
+        for (let i = 0; i < letters.length; i++) letters[i].setAttribute('opacity', '0');
+      }
 
       // Floor line appears for the ground impact and disappears before the Arco handoff.
       const floorOp = quiet ? 0 : .35 * ease((p - .245) / .065) * (1 - ease((p - (LETTERS_TAKEOFF + .015)) / .075));
-      floor.setAttribute('opacity', String(floorOp));
+      floor.setAttribute('opacity', floorOp.toFixed(3));
 
       // Subtle damped recoil + contact ring on the Arco crown at ARCH_HIT.
       const archHitT = clamp((p - ARCH_HIT) / .085);
@@ -84,10 +105,10 @@ export default function LeonAxisJourney() {
         const rt = clamp((p - ARCH_HIT) / .095);
         const re = ease(rt);
         archRipple.setAttribute('visibility', 'visible');
-        archRipple.setAttribute('r', String(lerp(g.r * .55, g.r * 3.1, re)));
-        archRipple.setAttribute('opacity', String((1 - re) * .72));
-        archRipple.setAttribute('stroke-width', String(lerp(2.4, .6, re)));
-      } else {
+        archRipple.setAttribute('r', lerp(g.r * .55, g.r * 3.1, re).toFixed(2));
+        archRipple.setAttribute('opacity', ((1 - re) * .72).toFixed(3));
+        archRipple.setAttribute('stroke-width', lerp(2.4, .6, re).toFixed(2));
+      } else if (archRipple.getAttribute('visibility') !== 'hidden') {
         archRipple.setAttribute('visibility', 'hidden');
       }
 
@@ -103,24 +124,23 @@ export default function LeonAxisJourney() {
       const splitFade = quiet ? 1 : ease((p - PRISM_APEX) / .042);
       const ballVisible = !quiet && !wet && p >= .04 && splitFade < .995;
 
-      ball.setAttribute('cx', String(x));
-      ball.setAttribute('cy', String(y));
-      ball.setAttribute('r', String(g.r * lerp(1, .68, splitFade)));
-      ball.setAttribute('opacity', String(1 - splitFade));
       ball.setAttribute('visibility', ballVisible ? 'visible' : 'hidden');
-
       if (ballVisible) {
-        ball.style.transformOrigin = `${x}px ${y}px`;
+        ball.setAttribute('cx', x.toFixed(2));
+        ball.setAttribute('cy', y.toFixed(2));
+        ball.setAttribute('r', (g.r * lerp(1, .68, splitFade)).toFixed(2));
+        ball.setAttribute('opacity', (1 - splitFade).toFixed(3));
+        ball.style.transformOrigin = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
         if (acting) {
           const sx = 1 + acting.squash - acting.press - acting.stretch * .42;
           const sy = 1 - acting.squash + acting.press * .62 + acting.stretch * .72;
-          ball.style.transform = `translateY(${g.r * (1 - sy) * (1 - acting.press) * (1 - acting.launch)}px) scale(${sx},${sy})`;
+          ball.style.transform = `translateY(${(g.r * (1 - sy) * (1 - acting.press) * (1 - acting.launch)).toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
         } else if (p >= LETTERS_TAKEOFF && p < PRISM_APEX) {
           const hitAmt = Math.max(0, 1 - Math.abs(p - ARCH_HIT) / .022) ** 1.6;
           if (hitAmt > .02) {
             const sx = 1 + hitAmt * .36;
             const sy = 1 / sx;
-            ball.style.transform = `translateY(${g.r * (1 - sy)}px) scale(${sx},${sy})`;
+            ball.style.transform = `translateY(${(g.r * (1 - sy)).toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
           } else {
             const p0 = Math.max(LETTERS_TAKEOFF, p - .0025);
             const p1 = Math.min(PRISM_APEX, p + .0025);
@@ -143,7 +163,7 @@ export default function LeonAxisJourney() {
           const planeHit = Math.max(0, 1 - Math.abs(p - .18) / .014) * .3;
           const sx = 1 + planeHit;
           const sy = 1 / sx;
-          ball.style.transform = `translateY(${g.r * (1 - sy)}px) scale(${sx},${sy})`;
+          ball.style.transform = `translateY(${(g.r * (1 - sy)).toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
         }
       }
 
@@ -152,11 +172,11 @@ export default function LeonAxisJourney() {
         const ft = clamp((p - (PRISM_APEX - .015)) / .08);
         const pulse = Math.sin(ft * Math.PI);
         flash.setAttribute('visibility', 'visible');
-        flash.setAttribute('cx', String(g.apexScreen.x));
-        flash.setAttribute('cy', String(g.apexScreen.y));
-        flash.setAttribute('r', String(g.r * (1 + pulse * 1.35)));
-        flash.setAttribute('opacity', String(pulse * .55));
-      } else {
+        flash.setAttribute('cx', g.apexScreen.x.toFixed(1));
+        flash.setAttribute('cy', g.apexScreen.y.toFixed(1));
+        flash.setAttribute('r', (g.r * (1 + pulse * 1.35)).toFixed(2));
+        flash.setAttribute('opacity', (pulse * .55).toFixed(3));
+      } else if (flash.getAttribute('visibility') !== 'hidden') {
         flash.setAttribute('visibility', 'hidden');
       }
 
@@ -171,10 +191,16 @@ export default function LeonAxisJourney() {
           drop.setAttribute('r', d.r);
         });
       }
-      const birthEnd = g.point(.04);
-      const b = liquidBirth(w, sh, clamp(p / .04) * .22, g.r, birthEnd.y, lerp(w * .76, birthEnd.x, ease(p / .04)));
-      birth.setAttribute('d', b.path);
-      birth.setAttribute('visibility', !quiet && p < .04 ? 'visible' : 'hidden');
+      if (!quiet && p < .04) {
+        birthHidden = false;
+        const birthEnd = g.point(.04);
+        const b = liquidBirth(w, sh, clamp(p / .04) * .22, g.r, birthEnd.y, lerp(w * .76, birthEnd.x, ease(p / .04)));
+        birth.setAttribute('d', b.path);
+        birth.setAttribute('visibility', 'visible');
+      } else if (!birthHidden) {
+        birthHidden = true;
+        birth.setAttribute('visibility', 'hidden');
+      }
 
       // Arched #f6f7f8 paper horizon rising cleanly to cradle the Arco plinth right above the 7-color bar.
       if (horizonProgress > .001) {
@@ -182,63 +208,69 @@ export default function LeonAxisJourney() {
         const curveDip = lerp(sh * .065, sh * .018, horizonProgress);
         paperVeil.setAttribute('visibility', 'visible');
         paperVeil.setAttribute('d', `M-2,${sh + 2} V${edgeY.toFixed(1)} Q${(w * .5).toFixed(1)},${(edgeY - curveDip).toFixed(1)} ${w + 2},${edgeY.toFixed(1)} V${sh + 2} Z`);
-      } else {
+      } else if (paperVeil.getAttribute('visibility') !== 'hidden') {
         paperVeil.setAttribute('visibility', 'hidden');
       }
 
       // 7-axis chromatic prism fan (01 Sociedad → 07 Gobierno) docking into the 7-color Plan León 2050 spectral bar.
       const orbR = w < 700 ? 8.5 : 12;
       const showPrism = quiet || p >= PRISM_APEX;
-      for (let i = 0; i < g.fan.length; i++) {
-        const lane = g.fan[i];
-        const trail = trails[i];
-        const bar = bars[i];
-        if (!showPrism) {
-          trail.setAttribute('visibility', 'hidden');
-          bar.setAttribute('visibility', 'hidden');
-          continue;
+      if (!showPrism) {
+        if (!prismHidden) {
+          prismHidden = true;
+          for (let i = 0; i < g.fan.length; i++) {
+            trails[i].setAttribute('visibility', 'hidden');
+            bars[i].setAttribute('visibility', 'hidden');
+          }
         }
-        const rawU = quiet ? 1 : clamp((p - (PRISM_APEX + lane.stagger)) / (FAN_LAND - PRISM_APEX - lane.stagger));
-        const u = ease(rawU);
-        const dock = quiet ? 1 : ease((p - (FAN_LAND - .03)) / (.965 - (FAN_LAND - .03)));
-        const L = trailLengths[i] || 1;
+      } else {
+        prismHidden = false;
+        for (let i = 0; i < g.fan.length; i++) {
+          const lane = g.fan[i];
+          const trail = trails[i];
+          const bar = bars[i];
+          const rawU = quiet ? 1 : clamp((p - (PRISM_APEX + lane.stagger)) / (FAN_LAND - PRISM_APEX - lane.stagger));
+          const u = ease(rawU);
+          const dock = quiet ? 1 : ease((p - (FAN_LAND - .03)) / (.965 - (FAN_LAND - .03)));
+          const L = trailLengths[i] || 1;
 
-        // Luminous comet trail along each axis arc; in quiet mode show delicate stationary guide arcs.
-        if (quiet) {
-          trail.setAttribute('visibility', 'visible');
-          trail.setAttribute('stroke-dasharray', `${L} ${L}`);
-          trail.setAttribute('stroke-dashoffset', '0');
-          trail.setAttribute('stroke-opacity', '.20');
-        } else if (rawU > .005 && dock < .98) {
-          const head = u * L;
-          const tail = Math.max(0, u - .28 * (1 - dock * .88)) * L;
-          const vis = Math.max(0, head - tail);
-          const op = ease(rawU / .14) * (1 - ease((dock - .08) / .84)) * .68;
-          trail.setAttribute('visibility', op > .01 ? 'visible' : 'hidden');
-          trail.setAttribute('stroke-dasharray', `${vis.toFixed(1)} ${(L + 20).toFixed(1)}`);
-          trail.setAttribute('stroke-dashoffset', `${(-tail).toFixed(1)}`);
-          trail.setAttribute('stroke-opacity', op.toFixed(3));
-        } else {
-          trail.setAttribute('visibility', 'hidden');
+          // Luminous comet trail along each axis arc; in quiet mode show delicate stationary guide arcs.
+          if (quiet) {
+            trail.setAttribute('visibility', 'visible');
+            trail.setAttribute('stroke-dasharray', `${L} ${L}`);
+            trail.setAttribute('stroke-dashoffset', '0');
+            trail.setAttribute('stroke-opacity', '.20');
+          } else if (rawU > .005 && dock < .98) {
+            const head = u * L;
+            const tail = Math.max(0, u - .28 * (1 - dock * .88)) * L;
+            const vis = Math.max(0, head - tail);
+            const op = ease(rawU / .14) * (1 - ease((dock - .08) / .84)) * .68;
+            trail.setAttribute('visibility', op > .01 ? 'visible' : 'hidden');
+            trail.setAttribute('stroke-dasharray', `${vis.toFixed(1)} ${(L + 20).toFixed(1)}`);
+            trail.setAttribute('stroke-dashoffset', `${(-tail).toFixed(1)}`);
+            trail.setAttribute('stroke-opacity', op.toFixed(3));
+          } else if (trail.getAttribute('visibility') !== 'hidden') {
+            trail.setAttribute('visibility', 'hidden');
+          }
+
+          // Single <rect> smoothly morphs from a perfect circle (rx = r) into its 1/7th spectral bar slot.
+          const pos = lane.path(u);
+          const curR = lerp(g.r * .62, orbR, ease(rawU / .22));
+          const bw = lerp(curR * 2, lane.slotW + 1.2, dock);
+          const bh = lerp(curR * 2, g.barH, dock);
+          const bx = lerp(pos.x - curR, lane.slotX - .6, dock);
+          const by = lerp(pos.y - curR, sh - g.barH, dock);
+          const br = lerp(curR, 0, dock);
+          const appear = quiet ? 1 : ease(rawU / .09);
+          bar.setAttribute('visibility', appear > .01 ? 'visible' : 'hidden');
+          bar.setAttribute('x', bx.toFixed(1));
+          bar.setAttribute('y', by.toFixed(1));
+          bar.setAttribute('width', bw.toFixed(1));
+          bar.setAttribute('height', bh.toFixed(1));
+          bar.setAttribute('rx', br.toFixed(2));
+          bar.setAttribute('ry', br.toFixed(2));
+          bar.setAttribute('opacity', appear.toFixed(3));
         }
-
-        // Single <rect> smoothly morphs from a perfect circle (rx = r) into its 1/7th spectral bar slot.
-        const pos = lane.path(u);
-        const curR = lerp(g.r * .62, orbR, ease(rawU / .22));
-        const bw = lerp(curR * 2, lane.slotW + 1.2, dock);
-        const bh = lerp(curR * 2, g.barH, dock);
-        const bx = lerp(pos.x - curR, lane.slotX - .6, dock);
-        const by = lerp(pos.y - curR, sh - g.barH, dock);
-        const br = lerp(curR, 0, dock);
-        const appear = quiet ? 1 : ease(rawU / .09);
-        bar.setAttribute('visibility', appear > .01 ? 'visible' : 'hidden');
-        bar.setAttribute('x', bx.toFixed(1));
-        bar.setAttribute('y', by.toFixed(1));
-        bar.setAttribute('width', bw.toFixed(1));
-        bar.setAttribute('height', bh.toFixed(1));
-        bar.setAttribute('rx', br.toFixed(2));
-        bar.setAttribute('ry', br.toFixed(2));
-        bar.setAttribute('opacity', appear.toFixed(3));
       }
 
       // Editorial question moves right before the letters, then yields cleanly before the prism split.
@@ -246,13 +278,13 @@ export default function LeonAxisJourney() {
       const titleExit = quiet ? 0 : ease((p - (ARCH_HIT + .01)) / .085);
       const margin = w < 700 ? 22 : 48;
       title.style.transform = `translate3d(${(move * Math.max(0, w - titleW - margin * 2)).toFixed(1)}px, ${(-titleExit * 18).toFixed(1)}px, 0)`;
-      title.style.opacity = String((1 - titleExit).toFixed(3));
+      title.style.opacity = (1 - titleExit).toFixed(3);
 
       track.dataset.phase = p < .04 ? 'birth' : p < .18 ? 'sky' : p < GROUND_LAND ? 'aircraft' : p < GROUND_LAUNCH ? 'ground' : p < LETTERS_TAKEOFF ? 'letters' : p < ARCH_HIT ? 'launch' : p < PRISM_APEX ? 'arch' : p < FAN_LAND ? 'prism' : 'axes';
       track.dataset.progress = p.toFixed(5);
     };
 
-    const request = () => { if (!raf) raf = requestAnimationFrame(paint); };
+    const request = () => { if (!raf) raf = requestAnimationFrame(() => paint(false)); };
 
     const build = () => {
       w = track.clientWidth;
@@ -283,13 +315,15 @@ export default function LeonAxisJourney() {
         return trails[i].getTotalLength();
       });
 
-      paint();
+      lastP = -1; lettersHidden = false; prismHidden = false; birthHidden = false;
+      paint(true);
     };
 
     build();
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', build);
-    reduce.addEventListener('change', build);
+    if (reduce.addEventListener) reduce.addEventListener('change', build);
+    else if (reduce.addListener) reduce.addListener(build);
     let disposed = false;
     document.fonts.ready.then(() => { if (!disposed) build(); });
     return () => {
@@ -297,7 +331,8 @@ export default function LeonAxisJourney() {
       cancelAnimationFrame(raf);
       window.removeEventListener('scroll', request);
       window.removeEventListener('resize', build);
-      reduce.removeEventListener('change', build);
+      if (reduce.removeEventListener) reduce.removeEventListener('change', build);
+      else if (reduce.removeListener) reduce.removeListener(build);
     };
   }, []);
 
@@ -311,7 +346,7 @@ export default function LeonAxisJourney() {
           {leonGlyphs.map(char => <text data-leon-glyph key={char} opacity="0">{char}</text>)}
         </g>
         <g data-aircraft><AircraftSculpture/></g>
-        <g data-arch-wrap><image data-arch href="./arrival/calzada.webp" preserveAspectRatio="xMidYMid meet"/></g>
+        <g data-arch-wrap><image data-arch href="./arrival/calzada.webp" xlinkHref="./arrival/calzada.webp" preserveAspectRatio="xMidYMid meet"/></g>
         <circle data-arch-ripple fill="none" stroke="#e5f6f2" visibility="hidden"/>
       </g>
       <path data-paper-veil fill="#f6f7f8" visibility="hidden"/>

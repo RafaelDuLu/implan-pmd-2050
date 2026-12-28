@@ -10,7 +10,8 @@ export function useEditorialMotion(token) {
     },{threshold:.08,rootMargin:'0px 0px -25px 0px'});
     for(const node of nodes){node.dataset.revealReady='true';if(media.matches)node.dataset.revealed='true';observer.observe(node);}
     const preference=()=>{if(media.matches)for(const node of nodes)node.dataset.revealed='true';};
-    media.addEventListener('change',preference);
-    return()=>{observer.disconnect();media.removeEventListener('change',preference);};
+    if(media.addEventListener)media.addEventListener('change',preference);
+    else if(media.addListener)media.addListener(preference);
+    return()=>{observer.disconnect();if(media.removeEventListener)media.removeEventListener('change',preference);else if(media.removeListener)media.removeListener(preference);};
   },[token]);
 }
